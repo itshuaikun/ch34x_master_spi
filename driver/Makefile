@@ -5,7 +5,7 @@ all : modules
 
 ifneq ($(KERNELRELEASE),)
 obj-m += $(DRIVERNAME).o
-$(DRIVERNAME)-y := ch34x_mphsi_master_usb.o ch34x_mphsi_master_spi.o ch34x_mphsi_master_i2c.o ch34x_mphsi_master_gpio.o
+$(DRIVERNAME)-y := ch34x_mphsi_master_usb.o ch34x_mphsi_master_i2c.o ch34x_mphsi_master_stub.o
 else
 KERNELDIR := /lib/modules/$(shell uname -r)/build
 PWD	:= $(shell pwd)

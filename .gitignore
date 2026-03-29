@@ -1,0 +1,12 @@
+# Kernel module build outputs
+driver/*.o
+driver/*.ko
+driver/*.mod
+driver/*.mod.c
+driver/*.a
+driver/.*.cmd
+driver/.*.d
+driver/.tmp_versions/
+driver/Module.symvers
+driver/Module.markers
+driver/modules.order

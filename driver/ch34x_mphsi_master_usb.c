@@ -24,6 +24,21 @@
 
 static DEFINE_IDA(ch34x_devid_ida);
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 0, 0)
+static int ida_simple_get(struct ida *ida, unsigned int start, unsigned int end, gfp_t gfp_mask)
+{
+	if (end == 0)
+		return ida_alloc_min(ida, start, gfp_mask);
+
+	return ida_alloc_range(ida, start, end - 1, gfp_mask);
+}
+
+static void ida_simple_remove(struct ida *ida, unsigned int id)
+{
+	ida_free(ida, id);
+}
+#endif
+
 /* table of devices that work with this driver */
 static const struct usb_device_id ch34x_usb_ids[] = {
 	{ USB_DEVICE(0x1a86, 0x5512) },			       /* CH341A/B/C/F/T/H NON-UART Mode*/
